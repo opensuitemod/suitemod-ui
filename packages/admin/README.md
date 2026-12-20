@@ -1,5 +1,10 @@
 # Suitemod Admin
 
+[![Latest GitHub release](https://img.shields.io/github/v/release/opensuitemod/suitemod-ui?logo=github&color=2757cc)](https://github.com/opensuitemod/suitemod-ui/releases/latest)
+[![GitHub Actions on main](https://github.com/opensuitemod/suitemod-ui/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/opensuitemod/suitemod-ui/actions/workflows/verify.yml)
+[![React 19](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)](https://github.com/opensuitemod/suitemod-ui#install-in-a-react-19-project)
+[![MIT license](https://img.shields.io/github/license/opensuitemod/suitemod-ui?color=53657d)](https://github.com/opensuitemod/suitemod-ui/blob/main/LICENSE)
+
 Build a React administration panel from the modules your application enables. Register each module's pages once, share the navigation and table controls, and keep your routing, permissions and data access in the host application.
 
 [Run the demo](#run-the-demo) · [Install Admin](#install-admin) · [Integration guide](docs/index.md) · [MIT license](LICENSE)

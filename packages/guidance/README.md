@@ -1,5 +1,10 @@
 # Suitemod Guidance
 
+[![Latest GitHub release](https://img.shields.io/github/v/release/opensuitemod/suitemod-ui?logo=github&color=2757cc)](https://github.com/opensuitemod/suitemod-ui/releases/latest)
+[![GitHub Actions on main](https://github.com/opensuitemod/suitemod-ui/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/opensuitemod/suitemod-ui/actions/workflows/verify.yml)
+[![React 19](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)](https://github.com/opensuitemod/suitemod-ui#install-in-a-react-19-project)
+[![MIT license](https://img.shields.io/github/license/opensuitemod/suitemod-ui?color=53657d)](https://github.com/opensuitemod/suitemod-ui/blob/main/LICENSE)
+
 Give users instructions beside the form they are editing. Add a Help Center to a React 19 application or use the built-in Suitemod Admin integration.
 
 | Capability | What users and maintainers can do |
@@ -12,7 +17,7 @@ Give users instructions beside the form they are editing. Add a Help Center to a
 | Authoring | Generate a Markdown draft, declare required headings and check workflow coverage in CI. |
 | Read-only MCP | Let an authenticated client search and fetch visible articles through an optional server adapter. |
 
-[Integration and tours](docs/index.md) · [Authoring and access](docs/authoring.md) · [License](LICENSE)
+[Run a tour](#run-a-tour) · [Install Guidance](#connect-your-first-field) · [Integration and tours](docs/index.md) · [Authoring and access](docs/authoring.md) · [License](LICENSE)
 
 ## Run a tour
 
@@ -67,7 +72,7 @@ Serve the [matching JSON feed](docs/index.md#serve-the-catalog) at `/office/guid
 
 - **React** includes English and Spanish controls. Supply your own articles, translations, permissions and notification delivery.
 - **Suitemod Admin** adds page help and destinations to the shell. From this package directory run `npm run demo -- --admin /absolute/path/to/suitemod-admin-0.1.0.tgz` with an archive built in Admin. The example changes the frame while keeping the form and guide.
-- **Suitemod Platform** demonstrates a tour across pages. With `suitemod-ui` beside `suitemod-platform`, run `./applications/administration/run.sh` in Platform. Sign in and choose **Home → Page help → Start guided tour → Review user access**. Open **New user** at the last step. Its form has a separate tour that you start yourself.
+- **Suitemod Platform** demonstrates a tour across pages. Follow the [Platform demo setup](https://github.com/opensuitemod/suitemod-platform#try-the-web-application). Sign in and choose **Home → Page help → Start guided tour → Review user access**. Open **New user** at the last step. Its form has a separate tour that you start yourself.
 - **Server tools** include a [workflow checker and optional read-only MCP adapter](docs/authoring.md). The Filament plugin is independent.
 
 See [contributing](CONTRIBUTING.md), [security reporting](SECURITY.md) and [release notes](CHANGELOG.md).

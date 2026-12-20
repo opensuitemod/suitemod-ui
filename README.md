@@ -1,11 +1,28 @@
 # Suitemod UI
 
-Build React applications from modules that share navigation, page layouts and in-app help. Choose the parts your application needs. Your backend owns permissions, data and writes.
+[![Latest GitHub release](https://img.shields.io/github/v/release/opensuitemod/suitemod-ui?logo=github&color=2757cc)](https://github.com/opensuitemod/suitemod-ui/releases/latest)
+[![GitHub Actions on main](https://github.com/opensuitemod/suitemod-ui/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/opensuitemod/suitemod-ui/actions/workflows/verify.yml)
+[![React 19](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)](https://github.com/opensuitemod/suitemod-ui#install-in-a-react-19-project)
+[![MIT license](https://img.shields.io/github/license/opensuitemod/suitemod-ui?color=53657d)](https://github.com/opensuitemod/suitemod-ui/blob/main/LICENSE)
+
+Build a React 19 admin panel, add a guided tour to an existing application, or use both packages together. Your application keeps control of routing, permissions and data.
+
+[Try the demo](#try-both-together) · [Install](#install-in-a-react-19-project) · [Documentation](docs/index.md) · [Shared layouts](design/README.md)
 
 | Package | Use it for | Try it |
 | --- | --- | --- |
 | [Suitemod Admin](packages/admin/README.md) | Compose a panel from module pages, switch applications, find records, expose actions and display personal notifications. | [Directory demo](packages/admin/README.md#run-the-demo) |
 | [Suitemod Guidance](packages/guidance/README.md) | Add searchable guides, checklists, multi-page tours and release notes to React. | [Member onboarding](packages/guidance/README.md#run-a-tour) |
+
+## See the components in action
+
+**Admin** · In the fictional Cedar Works directory, an administrator filters the staff list, edits a job title and jumps to another module with the keyboard.
+
+![Filter staff, edit a job title, open Teams and switch themes](packages/admin/docs/admin.gif)
+
+**Guidance** · A two-page tour takes the reader from the directory to the new member form. The tour waits for a valid email before continuing.
+
+![The tour follows the reader to a new page and checks the email field](packages/guidance/docs/guidance.gif)
 
 ## Install in a React 19 project
 
@@ -18,14 +35,18 @@ npm install ./suitemod-guidance-0.1.0.tgz
 
 ## Try both together
 
-Use Node.js 24 and npm in this directory.
+Use Node.js 24 and npm. Skip the first two commands if you already have the UI repository open.
 
 ```sh
+git clone --branch v0.1.0 --depth 1 https://github.com/opensuitemod/suitemod-ui.git
+cd suitemod-ui
 npm run setup
 npm run demo
 ```
 
 Open the printed local URL. In the fictional directory, open **Page help** and start the guided tour. In **Help center**, switch between **Standard** and **Sidebar**. Choose **What’s new** to open a guide from an update. Stop the demo with Ctrl+C.
+
+For a working Rust backend, [run Platform Administration](https://github.com/opensuitemod/suitemod-platform#try-the-web-application) with the same UI packages.
 
 ## Reuse a layout
 
@@ -44,3 +65,5 @@ npm run check:package
 The last command installs the packed packages in temporary React projects and runs Chromium with accessibility checks for Admin alone, Guidance alone and both together.
 
 [Admin contribution guide](packages/admin/CONTRIBUTING.md) · [Guidance contribution guide](packages/guidance/CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
+
+[Report a bug or request a feature](https://github.com/opensuitemod/suitemod-ui/issues/new/choose)
