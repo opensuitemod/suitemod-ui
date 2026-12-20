@@ -1,0 +1,91 @@
+{
+  "name": "@suitemod/guidance",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js"
+    },
+    "./style.css": {
+      "types": "./lib/style.css.d.ts",
+      "import": "./lib/style.css"
+    },
+    "./catalog": {
+      "types": "./lib/catalog.d.ts",
+      "import": "./lib/catalog.js"
+    },
+    "./mcp": {
+      "types": "./lib/mcp.d.ts",
+      "import": "./lib/mcp.js"
+    }
+  },
+  "peerDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "scripts": {
+    "check": "npm run lint && tsc --noEmit && npm run build && vitest run && prettier --check src scripts example",
+    "lint": "oxlint --deny-warnings --react-plugin --jsx-a11y-plugin src example",
+    "build": "tsc -p tsconfig.build.json && node scripts/build.mjs",
+    "prepack": "npm run build",
+    "demo": "npm run build && node scripts/verify-package.mjs --demo",
+    "check:package": "npm run build && node scripts/verify-package.mjs",
+    "benchmark": "npm run build && node scripts/benchmark.mjs",
+    "build:demo": "npm run build && node scripts/verify-package.mjs --static"
+  },
+  "dependencies": {
+    "lucide-react": "^1.94.0",
+    "react-markdown": "^10.1.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@playwright/test": "1.65.2",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "oxlint": "1.98.0",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vite": "8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "files": [
+    "lib",
+    "docs",
+    "scripts/guide.mjs",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
+  ],
+  "bin": {
+    "suitemod-guidance": "scripts/guide.mjs"
+  },
+  "peerDependenciesMeta": {
+    "@modelcontextprotocol/sdk": {
+      "optional": true
+    }
+  },
+  "description": "Add a searchable Help Center, contextual Markdown, guided tours and release notes to React applications.",
+  "author": "Julian Marin",
+  "keywords": [
+    "react",
+    "guided-tour",
+    "help-center",
+    "onboarding",
+    "typescript"
+  ],
+  "types": "./lib/index.d.ts",
+  "main": "./lib/index.js",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,364 @@
+@import "tailwindcss" source(none);
+@import "@suitemod/admin/style.css";
+@source "./*.tsx";
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+    format("woff2");
+}
+:root {
+  --ink: #162138;
+  --muted: #566279;
+  --action: #2251dc;
+  --paper: #fff;
+  --wash: #eff3fb;
+  --canvas: #f6f8fb;
+  --line: #dde3ed;
+  --link: var(--action);
+}
+:root.dark {
+  --ink: #ecf0fc;
+  --muted: #b0bdd3;
+  --paper: #192235;
+  --canvas: #101726;
+  --wash: #25334c;
+  --line: #34425a;
+  --action: #9fbeff;
+  --on-action: #142241;
+}
+.wordmark,
+.crumb,
+.title,
+.filters,
+.rows,
+.workspace,
+.person,
+.person strong,
+.state,
+.group-link,
+.coworker,
+.details div,
+.record div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wordmark {
+  font-size: 19px;
+  font-weight: 730;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  gap: 7px;
+}
+.wordmark svg {
+  color: var(--action);
+  stroke-width: 2.5;
+}
+.crumb {
+  margin-left: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.account,
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 12px;
+  width: 34px;
+  height: 34px;
+  font-weight: 600;
+  flex: none;
+  background: #18253e;
+  color: white;
+}
+.avatar {
+  color: #304797;
+  background: #e1eaff;
+}
+.tone-1 {
+  color: #145f52;
+  background: #dbf1ea;
+}
+.tone-2 {
+  color: #663f9b;
+  background: #eee5ff;
+}
+.tone-3 {
+  color: #893e29;
+  background: #ffe7da;
+}
+.tone-4 {
+  color: #1e5375;
+  background: #d8eef5;
+}
+.sm-header {
+  box-shadow: none;
+}
+.sm-sidebar:not(.sm-mobile) {
+  width: 232px;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  padding: 23px 14px;
+}
+.workspace {
+  margin: 0 0 23px;
+  padding: 11px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  font-weight: 620;
+}
+.workspace svg {
+  flex: none;
+  color: var(--muted);
+}
+.sm-small-app .workspace,
+[data-collapsed="true"] .workspace,
+.touch-sort {
+  display: none;
+}
+#sm-content {
+  padding-top: 24px;
+}
+.title {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.title h1 {
+  font-size: 27px;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+.sheet {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  overflow: clip;
+  background: var(--paper);
+}
+.filters {
+  padding: 14px 16px;
+  flex-wrap: wrap;
+}
+.filters select,
+.record select,
+.record input,
+.search {
+  height: 38px;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  padding: 0 10px;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 285px;
+  color: var(--muted);
+}
+.search input {
+  min-width: 0;
+  flex: 1;
+  color: var(--ink);
+  height: 100%;
+}
+.search input::placeholder {
+  color: var(--muted);
+}
+.rows {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--muted);
+}
+.rows select {
+  color: var(--ink);
+}
+.person {
+  width: fit-content;
+  overflow-wrap: anywhere;
+}
+.person strong {
+  font-weight: 610;
+  gap: 5px;
+}
+.person strong svg {
+  color: #b5710e;
+}
+.person:hover strong,
+.coworker:hover,
+.link {
+  color: var(--action);
+  text-decoration: underline;
+}
+:is(.person, .assignment, .workspace, .coworker) small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 435;
+  line-height: 1.5;
+}
+.state {
+  font-size: 13px;
+  font-weight: 515;
+  gap: 6px;
+  white-space: nowrap;
+  color: var(--good);
+}
+.state[data-status="Invited"] {
+  color: var(--action);
+}
+.state[data-status="On leave"] {
+  color: var(--warn);
+}
+.sm-table th:last-child {
+  text-align: right;
+}
+.sm-table tbody tr:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.sm-table td {
+  padding: 11px 16px;
+  font-size: 13.5px;
+}
+.sm-table th {
+  padding: 10px 16px;
+}
+.sm-table > div {
+  font-size: 13px;
+}
+.group-link {
+  padding: 17px;
+  gap: 18px;
+}
+.group-link:hover {
+  background: var(--wash);
+}
+.group-link strong {
+  margin-right: auto;
+}
+.group-link + .group-link,
+.details div,
+.coworker {
+  border-top: 1px solid var(--line);
+}
+.group-link .avatar {
+  margin-left: -6px;
+  border: 2px solid var(--paper);
+}
+footer {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 18px 0;
+}
+.record,
+.record label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.record {
+  gap: 16px;
+  margin-top: 25px;
+  font-weight: 520;
+}
+.record input {
+  min-width: 0;
+  font-weight: 420;
+}
+.details {
+  margin: 25px 0 10px;
+}
+.details div,
+.coworker {
+  padding-block: 14px;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+.details dt {
+  color: var(--muted);
+  flex: none;
+}
+.coworker {
+  justify-content: start;
+}
+.related {
+  font-weight: 640;
+  font-size: 16px;
+  margin: 28px 0 10px;
+}
+@media (min-width: 841px) and (max-width: 1200px) {
+  .sm-table :is(td, th) {
+    padding-inline: 9px;
+  }
+  .sm-icon-action span:not([aria-hidden]) {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+  }
+  .search {
+    width: 230px;
+  }
+}
+@media (max-width: 840px) {
+  .crumb {
+    display: none;
+  }
+  .touch-sort {
+    display: block;
+  }
+  .sm-table td {
+    padding: 0;
+  }
+  .sm-table .sm-row-actions {
+    justify-content: end;
+  }
+  .filters {
+    padding: 12px;
+    gap: 8px;
+  }
+  .filters select {
+    max-width: 100%;
+    width: 100%;
+    min-width: 0;
+    padding-inline: 6px;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .search {
+    width: 100%;
+    min-width: 0;
+    grid-column: 1/-1;
+  }
+  .rows {
+    margin: 0;
+    gap: 5px;
+  }
+  .title h1 {
+    font-size: 23px;
+  }
+  .group-link span:has(.avatar) {
+    display: none;
+  }
+}
+@media (max-width: 440px) {
+  .wordmark {
+    font-size: 16px;
+  }
+  .wordmark svg {
+    width: 18px;
+  }
+  .sm-header .ml-auto {
+    gap: 2px;
+  }
+  .title a {
+    padding-inline: 10px;
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "guides": [
+    {
+      "id": "add-member",
+      "module": "Directory",
+      "title": "Add a team member",
+      "contexts": ["people", "people/new"],
+      "body": "Use the name colleagues will recognize. Search the directory by work email before creating an entry.\n\nChoose the team that manages this person’s work. The location can differ from the team lead’s office.\n\n**Review** shows the entry on this device. No invitation goes out.",
+      "steps": [
+        {
+          "target": "name",
+          "text": "Check the display name."
+        },
+        {
+          "target": "email",
+          "text": "Confirm the work address."
+        },
+        {
+          "target": "team",
+          "text": "Check the reporting team."
+        },
+        {
+          "target": "office",
+          "text": "Confirm the usual work location."
+        }
+      ],
+      "tours": {
+        "people/new": [
+          {
+            "target": "name",
+            "text": "Enter a name for the directory.",
+            "advanceOn": "valid"
+          },
+          {
+            "target": "email",
+            "text": "Enter the work email for this person.",
+            "advanceOn": "valid"
+          },
+          {
+            "target": "team",
+            "text": "Choose the reporting team. The list of colleagues changes with your selection."
+          },
+          {
+            "target": "review",
+            "text": "Choose Review when you are ready. Nothing will be sent.",
+            "advanceOn": "click"
+          }
+        ],
+        "people": [
+          {
+            "target": "search",
+            "text": "Look up the work email first. Try noor@cedar.example, then choose Next."
+          },
+          {
+            "target": "new",
+            "text": "No matching entry? Choose New member to continue.",
+            "advanceOn": "click",
+            "nextContext": "people/new"
+          }
+        ]
+      },
+      "summary": "Check the directory, assign a team and preview the profile."
+    },
+    {
+      "id": "duplicates",
+      "module": "Directory",
+      "title": "Check for duplicate names",
+      "summary": "Use work email to tell two people with the same name apart.",
+      "body": "Two people can share a name. Search by the complete work address, then compare the team and office.\n\nIf the email already belongs to a colleague, check whether they transferred from another team. The form blocks a second entry for that address.",
+      "contexts": [],
+      "steps": []
+    },
+    {
+      "id": "lookup",
+      "module": "Directory",
+      "title": "Find a colleague by office",
+      "summary": "Search by location to see who works at a particular site.",
+      "body": "Search the directory for **Bend** to see the receiving team. Search also matches a name, job title or work email. Clear the search to see everyone again.",
+      "contexts": [],
+      "steps": []
+    },
+    {
+      "id": "transfer",
+      "module": "Assignments",
+      "title": "When a colleague changes teams",
+      "summary": "Keep one profile when someone moves to a new manager.",
+      "body": "Confirm the new reporting line with the receiving lead. Keep the same work email and update the existing record in your staff system. Creating another entry leaves two profiles for the same person.",
+      "contexts": [],
+      "steps": []
+    },
+    {
+      "id": "remote",
+      "module": "Assignments",
+      "title": "Choose a location for a remote hire",
+      "summary": "Record where someone works separately from their team.",
+      "body": "Use **Remote** for someone without a regular office. Keep their assigned team even if every colleague is at another location.",
+      "contexts": [],
+      "steps": []
+    },
+    {
+      "id": "preview",
+      "module": "Review",
+      "title": "What happens after Review?",
+      "summary": "See which details appear in the preview and when it resets.",
+      "body": "The preview combines the name, address, title, team and office. Changing a field clears it. Select **Review** again to see the change.\n\nThis demo never saves a profile or sends a message.",
+      "contexts": [],
+      "steps": []
+    }
+  ],
+  "updates": "",
+  "releases": [
+    {
+      "id": "review",
+      "module": "Directory",
+      "date": "2026-12-20",
+      "title": "Preview an entry",
+      "body": "Choose **Review** to check the name, work email and team together. If you edit a field, review the entry again to see the change.\n\n[See how the preview works](?guide=preview)"
+    },
+    {
+      "id": "teams",
+      "module": "Assignments",
+      "date": "2026-12-14",
+      "title": "See who is on the team",
+      "body": "Selecting a team on the new member form now shows the people already on it and their roles. You can check the assignment without leaving the form.\n\n[Add a team member](?guide=add-member)"
+    },
+    {
+      "id": "duplicates",
+      "module": "Directory",
+      "date": "2026-12-02",
+      "title": "Catch a duplicate address",
+      "body": "The form now flags work emails already in the directory. Two colleagues can still share a name.\n\n[Learn how to check a match](?guide=duplicates)"
+    }
+  ]
+}

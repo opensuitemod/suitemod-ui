@@ -1,0 +1,10 @@
+{
+  "name": "suitemod-ui",
+  "private": true,
+  "scripts": {
+    "setup": "npm --prefix packages/admin ci --ignore-scripts && npm --prefix packages/guidance ci --ignore-scripts",
+    "check": "npm --prefix packages/admin run check && npm --prefix packages/guidance run check && npm exec --offline --prefix packages/admin -- prettier --check design scripts package.json",
+    "check:package": "node scripts/consumer.mjs verify",
+    "demo": "node scripts/consumer.mjs demo"
+  }
+}

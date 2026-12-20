@@ -1,0 +1,31 @@
+/* Shared by all packages. Host themes can override the defaults. */
+:where(:root) {
+  --sm-reading-width: 780px;
+  --sm-split-width: 1080px;
+  --sm-heading-size: clamp(24px, 2.2vw, 28px);
+}
+.sm-reading {
+  max-width: var(--sm-reading-width);
+  margin-inline: auto;
+}
+.sm-split {
+  max-width: var(--sm-split-width);
+  margin-inline: 0 auto;
+}
+h1.sm-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin: 26px 0 22px;
+  font-size: var(--sm-heading-size);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  text-align: center;
+  text-wrap: balance;
+}
+.sm-page-heading svg {
+  flex-shrink: 0;
+  color: var(--link, var(--action, #2456dc));
+}
