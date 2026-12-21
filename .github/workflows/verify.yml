@@ -1,5 +1,8 @@
 name: Verify
-on: [push, pull_request]
+on:
+  push:
+    branches-ignore: [coverage]
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -20,3 +23,53 @@ jobs:
       - run: npm run check:package
       - run: npm --prefix packages/admin audit --audit-level=moderate
       - run: npm --prefix packages/guidance audit --audit-level=moderate
+
+  coverage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      counts: ${{ steps.lines.outputs.counts }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm run setup
+      - run: npm --prefix packages/admin run coverage
+      - run: npm --prefix packages/guidance run coverage
+      - name: Check line counts and source scope
+        id: lines
+        shell: python
+        run: |
+          import json, os
+          from pathlib import Path
+
+          counts = {}
+          for package in ("admin", "guidance"):
+              root = Path("packages", package)
+              report = json.loads((root / "coverage/coverage-summary.json").read_text())
+              lines = report.pop("total")["lines"]
+              sources = {p.resolve() for p in (root / "src").rglob("*")
+                         if p.suffix in (".ts", ".tsx") and ".test." not in p.name and not p.name.endswith(".d.ts")}
+              if not sources or sources != {Path(p).resolve() for p in report}:
+                  raise ValueError(f"Unexpected coverage scope for {package}")
+              counts[package + "-vitest"] = [lines["covered"], lines["total"]]
+
+          for scope, (covered, total) in counts.items():
+              if not 0 <= covered <= total or total == 0:
+                  raise ValueError(f"Invalid coverage for {scope}")
+              print(f"{scope}: {covered}/{total} lines ({100 * covered / total:.1f}%)")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("counts=" + json.dumps(counts), file=output)
+
+  publish-coverage:
+    needs: coverage
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: opensuitemod/.github/.github/workflows/publish-coverage.yml@583c2b6c1e91f26e68ff182155d8bfbf7057dcd2
+    with:
+      counts: ${{ needs.coverage.outputs.counts }}

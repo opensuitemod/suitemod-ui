@@ -2,6 +2,8 @@
 
 [![Latest GitHub release](https://img.shields.io/github/v/release/opensuitemod/suitemod-ui?logo=github&color=2757cc)](https://github.com/opensuitemod/suitemod-ui/releases/latest)
 [![GitHub Actions on main](https://github.com/opensuitemod/suitemod-ui/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/opensuitemod/suitemod-ui/actions/workflows/verify.yml)
+[![admin vitest line coverage](https://raw.githubusercontent.com/opensuitemod/suitemod-ui/coverage/admin-vitest.svg)](https://github.com/opensuitemod/suitemod-ui/tree/coverage)
+[![guidance vitest line coverage](https://raw.githubusercontent.com/opensuitemod/suitemod-ui/coverage/guidance-vitest.svg)](https://github.com/opensuitemod/suitemod-ui/tree/coverage)
 [![React 19](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)](https://github.com/opensuitemod/suitemod-ui#install-in-a-react-19-project)
 [![MIT license](https://img.shields.io/github/license/opensuitemod/suitemod-ui?color=53657d)](https://github.com/opensuitemod/suitemod-ui/blob/main/LICENSE)
 
@@ -63,6 +65,16 @@ npm run check:package
 ```
 
 The last command installs the packed packages in temporary React projects and runs Chromium with accessibility checks for Admin alone, Guidance alone and both together.
+
+## Line coverage
+
+The two badges measure Vitest line coverage of each package’s TypeScript and TSX source, including files with no hits. Playwright exercises the packed components separately. Its browser interactions do not contribute to these percentages. [See line counts and the measured commit](https://github.com/opensuitemod/suitemod-ui/tree/coverage). To reproduce the measurement from the repository root, run
+
+```sh
+npm run setup
+npm --prefix packages/admin run coverage
+npm --prefix packages/guidance run coverage
+```
 
 [Admin contribution guide](packages/admin/CONTRIBUTING.md) · [Guidance contribution guide](packages/guidance/CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
 

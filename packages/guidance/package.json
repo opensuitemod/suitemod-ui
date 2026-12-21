@@ -34,7 +34,8 @@
     "demo": "npm run build && node scripts/verify-package.mjs --demo",
     "check:package": "npm run build && node scripts/verify-package.mjs",
     "benchmark": "npm run build && node scripts/benchmark.mjs",
-    "build:demo": "npm run build && node scripts/verify-package.mjs --static"
+    "build:demo": "npm run build && node scripts/verify-package.mjs --static",
+    "coverage": "npm run build && vitest run --coverage --coverage.include=\"src/**/*.{ts,tsx}\" --coverage.exclude=\"src/**/*.test.*\" --coverage.reporter=json-summary --coverage.reporter=text"
   },
   "dependencies": {
     "lucide-react": "^1.94.0",
@@ -47,6 +48,7 @@
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "5.1.2",
     "oxlint": "1.98.0",
     "prettier": "^3.10.3",
     "react": "^19.3.1",
